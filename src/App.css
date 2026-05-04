@@ -586,6 +586,26 @@
   gap: 14px;
 }
 
+.clients-band-section {
+  padding-top: 22px;
+  padding-bottom: 30px;
+}
+
+.client-band-header {
+  display: grid;
+  gap: 10px;
+  text-align: center;
+}
+
+.client-band-header h2 {
+  margin: 0;
+}
+
+.client-band-header .section-text {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
 .client-marquee {
   position: relative;
   overflow: hidden;
@@ -633,6 +653,14 @@
   animation: clientMarqueeSlide 24s linear infinite;
 }
 
+.client-marquee-track-reverse {
+  animation-direction: reverse;
+}
+
+.client-marquee-secondary {
+  opacity: 0.9;
+}
+
 .client-pill {
   display: inline-flex;
   align-items: center;
@@ -642,6 +670,8 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  text-decoration: none;
 }
 
 .client-pill-icon {
@@ -845,13 +875,170 @@
 
 .bizops-spotlight {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.95fr);
-  gap: 28px;
+  gap: 20px;
   align-items: stretch;
 }
 
 .bizops-spotlight-copy {
   padding: 30px;
+}
+
+.bizops-home-shell {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.84fr) minmax(0, 1.16fr);
+  gap: 26px;
+  align-items: stretch;
+}
+
+.bizops-home-copy {
+  align-content: start;
+  background:
+    linear-gradient(180deg, rgba(12, 22, 40, 0.96), rgba(8, 14, 24, 0.94)),
+    radial-gradient(circle at top left, rgba(87, 178, 255, 0.18), transparent 34%);
+}
+
+.bizops-home-copy h3 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.08;
+}
+
+.bizops-home-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bizops-stat-card {
+  padding: 16px 14px;
+  border: 1px solid rgba(87, 178, 255, 0.12);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.bizops-stat-card strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.bizops-stat-card span {
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+}
+
+.bizops-highlight-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.bizops-highlight-item {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.bizops-highlight-item p {
+  margin: 0;
+}
+
+.bizops-highlight-dot {
+  width: 14px;
+  height: 14px;
+  margin-top: 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1e90ff, #57b2ff);
+  box-shadow: 0 0 0 5px rgba(87, 178, 255, 0.12);
+}
+
+.bizops-proof-panel {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid rgba(87, 178, 255, 0.12);
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, rgba(11, 18, 33, 0.96), rgba(9, 13, 24, 0.98)),
+    radial-gradient(circle at top right, rgba(30, 144, 255, 0.12), transparent 38%);
+  box-shadow: var(--shadow-panel);
+}
+
+.bizops-proof-header {
+  display: grid;
+  gap: 8px;
+}
+
+.bizops-proof-header span {
+  color: var(--color-accent-soft);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bizops-proof-header strong {
+  color: var(--color-text);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.bizops-proof-header .section-text {
+  margin: 0;
+  max-width: 48rem;
+}
+
+.bizops-module-grid {
+  gap: 14px;
+}
+
+.bizops-module-card {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(14, 24, 43, 0.88), rgba(9, 14, 24, 0.94)),
+    radial-gradient(circle at top left, rgba(87, 178, 255, 0.1), transparent 36%);
+}
+
+.bizops-module-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(87, 178, 255, 0.22);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-accent-soft);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.homepage-client-grid {
+  margin-top: 24px;
+}
+
+.homepage-client-card {
+  overflow: hidden;
+  padding: 0;
+}
+
+.homepage-client-card-body {
+  display: grid;
+  gap: 10px;
+  padding: 22px;
+}
+
+.homepage-client-card-body .label,
+.portfolio-grid-copy .label {
+  margin: 0;
 }
 
 .value-card {
@@ -4169,6 +4356,14 @@
 }
 
 @media (max-width: 1080px) {
+  .bizops-home-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .bizops-home-stats {
+    grid-template-columns: 1fr;
+  }
+
   .about-system-screen.primary {
     inset: 18px;
   }
@@ -4273,6 +4468,14 @@
     padding: 12px;
   }
 
+  .client-band-header {
+    text-align: left;
+  }
+
+  .client-band-header .section-text {
+    margin: 0;
+  }
+
   .client-pill {
     padding: 8px 14px 8px 8px;
   }
@@ -4281,6 +4484,25 @@
     width: 32px;
     height: 32px;
     border-radius: 10px;
+  }
+
+  .bizops-home-copy h3 {
+    font-size: 1.6rem;
+  }
+
+  .bizops-highlight-item {
+    grid-template-columns: 12px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .bizops-highlight-dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .bizops-proof-panel {
+    padding: 20px;
+    border-radius: 24px;
   }
 
   .card-grid-2 {

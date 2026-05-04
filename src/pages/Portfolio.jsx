@@ -1,84 +1,75 @@
-import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SectionIntro from '../components/ui/SectionIntro'
 import ImageBand from '../components/ui/ImageBand'
+import { clientSites } from '../content/siteContent'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
   visible: { opacity: 1, y: 0 },
 }
 
-const portfolioCards = [
-  {
-    title: 'Pharmacy Management System',
-    description: 'A pharmacy operations platform built to automate stock, orders, service flow, and reporting.',
-    image: '/products dashboard.jpg',
-    alt: 'Pharmacy dashboard interface showing stock and reporting features',
-  },
-  {
-    title: 'Business Website Development',
-    description: 'A modern responsive website created to improve online presence, engagement, and conversions.',
-    image: '/web desgn.jpg',
-    alt: 'Responsive business website mockup across devices',
-  },
-  {
-    title: 'AI Chatbot System',
-    description: 'An automated chatbot experience built to improve response speed and customer support efficiency.',
-    image: '/ARTIFICIAL INTELIGENCE.jpg',
-    alt: 'AI visual representing automated chatbot support',
-  },
-]
+const portfolioCards = clientSites.map((site) => ({
+  title: site.name,
+  description: site.summary,
+  image: site.image,
+  alt: `${site.name} website showcase`,
+  url: site.url,
+  category: site.category,
+}))
 
 const featuredProjects = [
   {
-    title: 'Pharmacy Management System',
-    problem: 'Managing inventory and orders manually led to inefficiencies and errors.',
+    title: 'Ultimate Training Consultants',
+    problem:
+      'The business needed a stronger digital platform to present training offers, support event marketing, and build trust with a wider professional audience.',
     solution:
-      'We developed a digital system to automate inventory tracking, manage orders, and improve overall operations.',
+      'We structured a modern service-led website experience that makes programs, events, and inquiry paths much easier to understand and act on.',
     results: [
-      'Improved efficiency',
-      'Reduced manual errors',
-      'Better tracking and reporting',
+      'Stronger service clarity',
+      'Better event visibility',
+      'A more credible training brand presence',
     ],
     layout: 'text-left',
-    image: '/DASHBOARD.jpg',
-    alt: 'Full pharmacy dashboard with data tables and analytics',
+    image: '/web design.jpg',
+    alt: 'Ultimate Training Consultants website-inspired showcase',
   },
   {
-    title: 'Business Website Development',
-    problem: 'Weak online presence and low engagement.',
+    title: 'Giant Rock Global',
+    problem:
+      'The company needed an online presence that could communicate industrial capability, present its services clearly, and encourage quote requests.',
     solution:
-      'Designed and developed a modern, responsive website optimized for user experience and conversions.',
+      'We delivered a business website shaped around trust, service visibility, and clear calls to action for an engineering and mining audience.',
     results: [
-      'Improved visibility',
-      'Better user engagement',
-      'Increased inquiries',
+      'Clearer service presentation',
+      'More professional market positioning',
+      'Improved quote-focused journey',
     ],
     layout: 'text-right',
-    image: '/web desgn.jpg',
-    alt: 'Website design showcase on a modern screen',
+    image: '/NETWORK ROOM.jpg',
+    alt: 'Giant Rock Global industrial website-inspired showcase',
   },
   {
-    title: 'AI Chatbot System',
-    problem: 'Slow response time to customer inquiries.',
+    title: 'Straight Edge Construction',
+    problem:
+      'The brand needed a stronger way to showcase its construction services, reinforce trust, and convert project interest into direct contact.',
     solution:
-      'Built an automated chatbot system to handle customer interactions efficiently.',
+      'We built a bold web presence that supports project storytelling, service discovery, and practical inquiry conversion for a construction audience.',
     results: [
-      'Faster response time',
-      'Reduced workload',
-      'Improved customer experience',
+      'Stronger visual credibility',
+      'Better service communication',
+      'Cleaner client inquiry flow',
     ],
     layout: 'text-left',
-    image: '/ARTIFICIAL INTELIGENCE.jpg',
-    alt: 'Blue AI interface visual representing chatbot intelligence',
+    image: '/web desgn.jpg',
+    alt: 'Straight Edge Construction website-inspired showcase',
   },
 ]
 
 const impactStats = [
   { value: '20+', label: 'Projects Completed' },
   { value: '10+', label: 'Systems Built' },
-  { value: '95%', label: 'Client Satisfaction' },
-  { value: '60%', label: 'Efficiency Improvements' },
+  { value: '5+', label: 'Client Websites Live' },
+  { value: 'Multiple', label: 'Industries Served' },
 ]
 
 function MotionSection({ children, className = '', delay = 0 }) {
@@ -121,9 +112,10 @@ export default function PortfolioPage() {
               eyebrow="Our Work"
               title="Our Work"
               titleTag="h1"
-              text="A showcase of projects and systems we&apos;ve developed to help businesses grow, optimize, and scale through technology."
+              text="A showcase of websites, systems, and digital platforms we&apos;ve developed to help businesses grow, build trust, and operate more effectively."
               image="/our crm 2.jpg"
               imageAlt="Business website and digital product showcase representing Digital Fingers portfolio"
+              sliderImages={clientSites.map((site) => ({ src: site.image }))}
             />
           </motion.div>
         </div>
@@ -134,11 +126,11 @@ export default function PortfolioPage() {
           <div>
             <SectionIntro
               eyebrow="Trust Builder"
-              title="Real work, real business value"
-              text="At Digital Fingers ZM, every project we deliver is focused on solving real problems and creating measurable value."
+              title="Real client work, real business value"
+              text="These are some of the websites and digital projects Digital Fingers has delivered for businesses that needed clearer positioning, stronger trust, and better online visibility."
             />
             <p className="section-text portfolio-intro-text">
-              From custom systems to modern digital platforms, our work reflects our commitment to quality, innovation, and business impact.
+              From corporate websites to product and operations systems, our portfolio reflects a practical delivery style focused on business outcomes, not just visuals.
             </p>
           </div>
           <div className="portfolio-intro-visual">
@@ -156,8 +148,8 @@ export default function PortfolioPage() {
         <div className="container">
           <SectionIntro
             eyebrow="Portfolio Grid"
-            title="Project Showcase"
-            text="The first impression should be visual proof. Every card below is image-led, clean, and designed to reinforce trust."
+            title="Selected client websites and projects"
+            text="A direct look at some of the businesses and brands we have helped bring online."
           />
           <div className="card-grid card-grid-3 portfolio-showcase-grid">
             {portfolioCards.map((item) => (
@@ -166,14 +158,43 @@ export default function PortfolioPage() {
                   <PortfolioImage src={item.image} alt={item.alt} className="portfolio-visual" overlay />
                 </div>
                 <div className="portfolio-grid-copy">
+                  <p className="label">{item.category}</p>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
-                  <Link to="/contact" className="text-link">
-                    View Details
-                  </Link>
+                  <a href={item.url} className="text-link" target="_blank" rel="noreferrer">
+                    Visit Website
+                  </a>
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </MotionSection>
+
+      <MotionSection className="section" delay={0.09}>
+        <div className="container">
+          <SectionIntro
+            eyebrow="Client Slideshow"
+            title="Brands we work with"
+            text="The moving strip below keeps client names visible as part of the portfolio story."
+          />
+          <div className="client-marquee">
+            <div className="client-marquee-track">
+              {[...clientSites, ...clientSites].map((client, index) => (
+                <a
+                  key={`${client.name}-${index}`}
+                  href={client.url}
+                  className="client-pill"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span className="client-pill-icon" aria-hidden="true">
+                    {client.shortName}
+                  </span>
+                  <span className="client-pill-name">{client.name}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </MotionSection>

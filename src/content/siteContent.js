@@ -242,6 +242,59 @@ export const portfolioWorks = [
   },
 ]
 
+export const clientSites = [
+  {
+    name: 'Ultimate Training Consultants',
+    shortName: 'UTC',
+    url: 'https://utc-sa.co.za/',
+    category: 'Training and development website',
+    summary:
+      'A modern corporate website built to position a trusted training brand, highlight services clearly, and support event-driven inquiries.',
+    highlight: 'Training, events, and service visibility',
+    image: '/web design.jpg',
+  },
+  {
+    name: 'Effulgent Group',
+    shortName: 'EG',
+    url: 'https://effulgentgroup.co.za/',
+    category: 'Corporate business website',
+    summary:
+      'A polished business presence designed to communicate brand credibility, present services cleanly, and support professional lead generation.',
+    highlight: 'Corporate presentation and trust-building',
+    image: '/business insight.jpg',
+  },
+  {
+    name: 'Nkhosinathi',
+    shortName: 'NK',
+    url: 'http://nkhosinathi.com/',
+    category: 'Personal brand website',
+    summary:
+      'A focused profile-style website created to give the brand a stronger online presence and a more direct way to present its story and work.',
+    highlight: 'Personal branding and online presence',
+    image: '/creatives desk.jpg',
+  },
+  {
+    name: 'Giant Rock Global',
+    shortName: 'GR',
+    url: 'https://giant-rock-global.com/',
+    category: 'Engineering and mining supply website',
+    summary:
+      'A high-trust business website built for an engineering and mining supplier, with clear service presentation, company credibility, and quote-focused calls to action.',
+    highlight: 'Industrial services and quote generation',
+    image: '/NETWORK ROOM.jpg',
+  },
+  {
+    name: 'Straight Edge Construction',
+    shortName: 'SE',
+    url: 'https://straightedge.co.zm/',
+    category: 'Construction company website',
+    summary:
+      'A bold construction website structured to showcase services, reinforce credibility, and turn project interest into direct contact.',
+    highlight: 'Construction portfolio and inquiry flow',
+    image: '/web desgn.jpg',
+  },
+]
+
 export const industries = [
   {
     title: 'Healthcare and Pharmacies',

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import SectionIntro from '../components/ui/SectionIntro'
 import ImageBand from '../components/ui/ImageBand'
 import {
+  clientSites,
   flagshipProduct,
   otherSolutions,
   processSteps,
@@ -72,6 +73,18 @@ const aboutPillars = [
   'Custom systems for real business needs',
   'AI, automation, and web solutions under one roof',
   'A practical team focused on growth, clarity, and results',
+]
+
+const bizopsHighlights = [
+  'Customer management, staff coordination, billing, and workflow control in one connected system.',
+  'Built for businesses moving away from scattered tools, duplicated effort, and manual follow-ups.',
+  'Strong as a standalone product while still fitting inside the broader Digital Fingers solutions story.',
+]
+
+const bizopsStats = [
+  { value: 'CRM', label: 'Customers and leads' },
+  { value: 'HR', label: 'Staff and roles' },
+  { value: 'Billing', label: 'Quotes and invoices' },
 ]
 
 const homeSolutions = [
@@ -192,6 +205,54 @@ export default function HomePage() {
         </div>
       </HomeSection>
 
+      <HomeSection className="section clients-band-section" delay={0.06}>
+        <div className="client-marquee-shell client-marquee-shell-full">
+          <div className="container client-band-header">
+            <p className="eyebrow">Clients We&apos;ve Served</p>
+            <h2>Companies and brands Digital Fingers has worked with</h2>
+            <p className="section-text">
+              A rolling showcase of businesses and projects we&apos;ve helped support through websites, systems, and digital solutions.
+            </p>
+          </div>
+          <div className="client-marquee client-marquee-full">
+            <div className="client-marquee-track">
+              {[...clientSites, ...clientSites].map((client, index) => (
+                <a
+                  key={`${client.name}-top-${index}`}
+                  href={client.url}
+                  className="client-pill"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span className="client-pill-icon" aria-hidden="true">
+                    {client.shortName}
+                  </span>
+                  <span className="client-pill-name">{client.name}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className="client-marquee client-marquee-full client-marquee-secondary">
+            <div className="client-marquee-track client-marquee-track-reverse">
+              {[...clientSites, ...clientSites].map((client, index) => (
+                <a
+                  key={`${client.name}-bottom-${index}`}
+                  href={client.url}
+                  className="client-pill"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span className="client-pill-icon" aria-hidden="true">
+                    {client.shortName}
+                  </span>
+                  <span className="client-pill-name">{client.category}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </HomeSection>
+
       <HomeSection className="section" delay={0.08}>
         <div className="container" id="bizops">
           <SectionIntro
@@ -199,13 +260,27 @@ export default function HomePage() {
             title="A modern business operations system built to simplify how businesses run."
             text="BizOps helps teams move from scattered work and manual processes to one connected system for everyday operations."
           />
-          <div className="bizops-spotlight">
-            <div className="glass-panel bizops-spotlight-copy">
-              <p className="section-text">{flagshipProduct.summary}</p>
+          <div className="bizops-home-shell">
+            <div className="glass-panel bizops-spotlight-copy bizops-home-copy">
+              <p className="status-pill">Business Operations System</p>
+              <h3>{flagshipProduct.summary}</h3>
               <p className="section-text">{flagshipProduct.body}</p>
-              <p className="bizops-value-line">
-                Strong enough to stand out on its own, while still sitting inside the wider Digital Fingers solutions story.
-              </p>
+              <div className="bizops-home-stats">
+                {bizopsStats.map((item) => (
+                  <article key={item.value} className="bizops-stat-card">
+                    <strong>{item.value}</strong>
+                    <span>{item.label}</span>
+                  </article>
+                ))}
+              </div>
+              <div className="bizops-highlight-list">
+                {bizopsHighlights.map((item) => (
+                  <div key={item} className="bizops-highlight-item">
+                    <span className="bizops-highlight-dot" aria-hidden="true" />
+                    <p>{item}</p>
+                  </div>
+                ))}
+              </div>
               <div className="actions">
                 <Link to="/solutions#bizops" className="btn btn-primary">
                   Explore BizOps
@@ -215,20 +290,32 @@ export default function HomePage() {
                 </Link>
               </div>
             </div>
-            <FeatureImage
-              src="/our crm 2.jpg"
-              alt="BizOps dashboard showing centralized customer, billing, and workflow management"
-              className="bizops-home-visual"
-              overlay
-            />
-          </div>
-          <div className="card-grid card-grid-5 bizops-module-grid modern-module-grid">
-            {flagshipProduct.modules.map((module) => (
-              <article key={module.title} className="feature-card bizops-module-card">
-                <h3>{module.title}</h3>
-                <p>{module.text}</p>
-              </article>
-            ))}
+            <div className="bizops-spotlight">
+              <FeatureImage
+                src="/our crm 2.jpg"
+                alt="BizOps dashboard showing centralized customer, billing, and workflow management"
+                className="bizops-home-visual"
+                overlay
+              />
+              <div className="bizops-proof-panel">
+                <div className="bizops-proof-header">
+                  <span>Core modules</span>
+                  <strong>Everything important in one place</strong>
+                  <p className="section-text">
+                    BizOps brings customer management, staff coordination, billing, and automation into one practical workspace built for real operations.
+                  </p>
+                </div>
+                <div className="card-grid card-grid-5 bizops-module-grid modern-module-grid">
+                  {flagshipProduct.modules.map((module) => (
+                    <article key={module.title} className="feature-card bizops-module-card">
+                      <span className="bizops-module-index">{module.title.slice(0, 2).toUpperCase()}</span>
+                      <h3>{module.title}</h3>
+                      <p>{module.text}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </HomeSection>
