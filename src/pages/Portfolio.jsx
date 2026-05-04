@@ -36,7 +36,7 @@ const featuredProjects = [
   {
     title: 'Giant Rock Global',
     problem:
-      'The company needed an online presence that could communicate industrial capability, present its services clearly, and encourage quote requests.',
+      'The company needed an online presence that could communicate industrial capability, present services clearly, and encourage quote requests.',
     solution:
       'We delivered a business website shaped around trust, service visibility, and clear calls to action for an engineering and mining audience.',
     results: [
